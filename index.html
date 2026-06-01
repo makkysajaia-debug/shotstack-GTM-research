@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shotstack GTM Lab — Maki Sajaia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --border: #222222;
+  --border2: #2a2a2a;
+  --accent: #00ff88;
+  --accent2: #00cc6a;
+  --accent-dim: rgba(0,255,136,0.1);
+  --accent-dim2: rgba(0,255,136,0.05);
+  --text: #f0f0f0;
+  --text2: #888888;
+  --text3: #444444;
+  --red: #ff4444;
+  --amber: #ffaa00;
+  --blue: #4488ff;
+  --font-mono: 'Space Mono', monospace;
+  --font-sans: 'Syne', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* GRID BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+header {
+  padding: 40px 0 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 32px;
+}
+
+.header-left {}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+h1 span { color: var(--accent); }
+
+.header-desc {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.6;
+  max-width: 520px;
+  font-weight: 400;
+}
+
+.author-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.author-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.author-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text2);
+  letter-spacing: .08em;
+}
+
+/* NAV TABS */
+.nav-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-top: 0;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 14px 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all .15s;
+}
+
+.tab-btn:hover { color: var(--text2); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* MAIN CONTENT */
+main { padding: 40px 0 80px; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* SEGMENT CARDS */
+.segments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.segment-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.segment-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.segment-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.segment-card:hover::before { opacity: 1; }
+.segment-card.selected { border-color: var(--accent); background: var(--accent-dim2); }
+.segment-card.selected::before { opacity: 1; }
+
+.seg-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.seg-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.seg-size {
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,255,136,0.2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.seg-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.seg-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.seg-why {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent2);
+  letter-spacing: .05em;
+}
+
+.seg-why span { color: var(--text2); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; }
+
+/* GTM DETAIL PANEL */
+.gtm-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all .3s;
+}
+
+.gtm-panel-header {
+  background: var(--surface2);
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gtm-panel-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.gtm-panel-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.gtm-body {
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media(max-width:700px){ .gtm-body { grid-template-columns: 1fr; } }
+
+.gtm-col-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+
+.gtm-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gtm-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,255,136,0.3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-text {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+.step-text strong { color: var(--text); font-weight: 600; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: .05em;
+}
+
+.artifact-box {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.artifact-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--amber);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.artifact-text {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* FUNNEL TAB */
+.funnel-wrapper {
+  max-width: 700px;
+}
+
+.funnel-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.funnel-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.funnel-stage {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+.funnel-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.funnel-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 10px rgba(0,255,136,0.4);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.funnel-connector {
+  flex: 1;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent), var(--border));
+  min-height: 20px;
+}
+
+.funnel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+.funnel-stage-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.funnel-stage-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.funnel-stage-text {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.funnel-metrics-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.funnel-metric {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.funnel-metric span { color: var(--accent); }
+
+/* HYPOTHESIS TAB */
+.hyp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.hyp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.hyp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.hyp-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .1em;
+}
+
+.hyp-status {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  letter-spacing: .08em;
+}
+
+.status-test { background: rgba(255,170,0,.1); color: var(--amber); border: 1px solid rgba(255,170,0,.2); }
+.status-ship { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(0,255,136,.2); }
+.status-kill { background: rgba(255,68,68,.1); color: var(--red); border: 1px solid rgba(255,68,68,.2); }
+
+.hyp-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.hyp-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+@media(max-width:700px){ .hyp-body { grid-template-columns: 1fr; } }
+
+.hyp-section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.hyp-text {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+.hyp-text strong { color: var(--text); font-weight: 600; }
+
+/* SECTION TITLES */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ABOUT SECTION */
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 700px;
+}
+
+.about-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.about-text {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.about-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.about-stat-val {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.about-stat-label {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* PLACEHOLDER */
+.placeholder {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text3);
+}
+
+.placeholder-icon { font-size: 40px; margin-bottom: 16px; opacity: .4; }
+.placeholder-text { font-size: 14px; font-family: var(--font-mono); letter-spacing: .08em; }
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-content.active { animation: fadeIn .25s ease; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="header-left">
+        <div class="eyebrow">Shotstack Growth Lab · GTM Research</div>
+        <h1>Finding <span>underserved</span><br>segments for Shotstack</h1>
+        <p class="header-desc">A working GTM research artifact — segment sizing, motion design, funnel instrumentation, and hypothesis log. Built to demonstrate growth thinking for the Shotstack team.</p>
+      </div>
+      <div class="author-badge">
+        <div class="author-name">Maki Sajaia</div>
+        <div class="author-role">Head of Performance · Port:80<br>Applying: Growth Role · Shotstack</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('segments')">Segments</button>
+      <button class="tab-btn" onclick="switchTab('funnel')">Funnel Design</button>
+      <button class="tab-btn" onclick="switchTab('hypotheses')">Hypothesis Log</button>
+      <button class="tab-btn" onclick="switchTab('about')">About This</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+<!-- ── SEGMENTS TAB ── -->
+<div class="tab-content active" id="tab-segments">
+  <div class="section-label" style="margin-bottom:24px;">Click a segment to see the GTM motion</div>
+
+  <div class="segments-grid">
+
+    <div class="segment-card" onclick="selectSegment(this, 'perf')" id="seg-perf">
+      <div class="seg-header">
+        <span class="seg-icon">📊</span>
+        <span class="seg-size">~180K businesses</span>
+      </div>
+      <div class="seg-title">Performance Marketing Agencies</div>
+      <div class="seg-desc">Mid-size agencies running paid social and search for DTC and e-commerce brands. Currently producing ad creative manually — still using Canva, static images, or hiring freelancers per campaign.</div>
+      <div class="seg-why">WHY UNDERSERVED: <span>Shotstack marketing speaks to developers. Agency operators aren't developers — they're media buyers who want speed, not code.</span></div>
+    </div>
+
+    <div class="segment-card" onclick="selectSegment(this, 'prop')" id="seg-prop">
+      <div class="seg-header">
+        <span class="seg-icon">🏠</span>
+        <span class="seg-size">~2.1M listings/mo</span>
+      </div>
+      <div class="seg-title">Real Estate Listing Platforms</div>
+      <div class="seg-desc">Property portals and individual agencies that need personalised video per listing — address, price, photos, agent branding — at thousands of listings per week. Zero programmatic video capability today.</div>
+      <div class="seg-why">WHY UNDERSERVED: <span>High-volume, high-repetition use case. Each listing is structurally identical — perfect for Shotstack's template + data model.</span></div>
+    </div>
+
+    <div class="segment-card" onclick="selectSegment(this, 'ecomm')" id="seg-ecomm">
+      <div class="seg-header">
+        <span class="seg-icon">🛒</span>
+        <span class="seg-size">~400K Shopify Plus stores</span>
+      </div>
+      <div class="seg-title">E-commerce Brands on Shopify Plus</div>
+      <div class="seg-desc">Brands spending $50K+/month on paid social who need product video variants at scale — per SKU, per audience segment, per platform format. Currently blocked by production cost and time.</div>
+      <div class="seg-why">WHY UNDERSERVED: <span>They have the data (product catalogue, customer segments) and the spend to justify automation. Missing: the bridge between their Shopify data and video output.</span></div>
+    </div>
+
+    <div class="segment-card" onclick="selectSegment(this, 'saas')" id="seg-saas">
+      <div class="seg-header">
+        <span class="seg-icon">⚙️</span>
+        <span class="seg-size">~12K MarTech platforms</span>
+      </div>
+      <div class="seg-title">MarTech Platforms (White-label)</div>
+      <div class="seg-desc">Email platforms, CRM tools, and marketing automation suites that want to add video personalisation as a feature. Their users expect it. They don't want to build the infrastructure.</div>
+      <div class="seg-why">WHY UNDERSERVED: <span>Shotstack's white-label SDK solves this entirely — but the motion to reach MarTech product teams is almost entirely absent from current marketing.</span></div>
+    </div>
+
+    <div class="segment-card" onclick="selectSegment(this, 'ai')" id="seg-ai">
+      <div class="seg-header">
+        <span class="seg-icon">🤖</span>
+        <span class="seg-size">~8K AI agent builders</span>
+      </div>
+      <div class="seg-title">AI Agent Builders</div>
+      <div class="seg-desc">Developers building autonomous marketing agents that need a video output layer. The agent can generate copy, images, and scripts — but has no programmatic video rendering capability. Shotstack is the missing piece.</div>
+      <div class="seg-why">WHY UNDERSERVED: <span>This segment is growing 300%+ annually. Shotstack already has the API. The motion hasn't been built for agent-native developers specifically.</span></div>
+    </div>
+
+    <div class="segment-card" onclick="selectSegment(this, 'local')" id="seg-local">
+      <div class="seg-header">
+        <span class="seg-icon">📍</span>
+        <span class="seg-size">~600K SMB franchises</span>
+      </div>
+      <div class="seg-title">Franchise & Multi-location Brands</div>
+      <div class="seg-desc">Franchise systems (food, fitness, retail) that need localised video per location — same brand template, different location name, address, offer, staff. 500 locations = 500 videos. Currently done manually or not at all.</div>
+      <div class="seg-why">WHY UNDERSERVED: <span>The problem is obvious and painful. The solution is exactly what Shotstack does. No direct competitor has claimed this segment with a specific motion.</span></div>
+    </div>
+
+  </div>
+
+  <!-- GTM DETAIL PANEL -->
+  <div class="gtm-panel" id="gtm-panel" style="display:none;">
+    <div class="gtm-panel-header">
+      <div>
+        <div class="gtm-panel-title">GTM Motion Design</div>
+        <div class="gtm-panel-name" id="gtm-name">—</div>
+      </div>
+    </div>
+    <div class="gtm-body" id="gtm-body">
+    </div>
+  </div>
+
+  <div class="placeholder" id="seg-placeholder">
+    <div class="placeholder-icon">↑</div>
+    <div class="placeholder-text">Select a segment to see the full GTM motion</div>
+  </div>
+</div>
+
+<!-- ── FUNNEL TAB ── -->
+<div class="tab-content" id="tab-funnel">
+  <div class="funnel-wrapper">
+    <h2 class="funnel-title">Funnel Instrumentation Framework</h2>
+    <p class="funnel-sub">How I'd instrument the funnel for any segment motion — each stage with the metric that tells you whether to double down or kill it.</p>
+
+    <div class="funnel-stage">
+      <div class="funnel-line">
+        <div class="funnel-dot"></div>
+        <div class="funnel-connector"></div>
+      </div>
+      <div class="funnel-card">
+        <div class="funnel-stage-label">Stage 01 · Awareness</div>
+        <div class="funnel-stage-title">Segment reach</div>
+        <div class="funnel-stage-text">How many people in the target segment saw or heard about Shotstack this week. Source: impressions on segment-specific content, search volume for segment-specific queries, inbound from targeted outreach.</div>
+        <div class="funnel-metrics-row">
+          <div class="funnel-metric">Metric: <span>Segment reach %</span></div>
+          <div class="funnel-metric">Kill signal: <span>&lt;2% of segment after 3 weeks</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-stage">
+      <div class="funnel-line">
+        <div class="funnel-dot"></div>
+        <div class="funnel-connector"></div>
+      </div>
+      <div class="funnel-card">
+        <div class="funnel-stage-label">Stage 02 · Activation</div>
+        <div class="funnel-stage-title">Trial start from segment</div>
+        <div class="funnel-stage-text">Did the reached audience start a trial — and critically, did they render their first video within 24 hours. This is the signal that the artifact (demo, tutorial, template) matched the segment's actual use case.</div>
+        <div class="funnel-metrics-row">
+          <div class="funnel-metric">Metric: <span>Trial → first render rate</span></div>
+          <div class="funnel-metric">Target: <span>&gt;40% within 24hrs</span></div>
+          <div class="funnel-metric">Kill signal: <span>&lt;20% first render</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-stage">
+      <div class="funnel-line">
+        <div class="funnel-dot"></div>
+        <div class="funnel-connector"></div>
+      </div>
+      <div class="funnel-card">
+        <div class="funnel-stage-label">Stage 03 · Retention</div>
+        <div class="funnel-stage-title">Week 2 render volume</div>
+        <div class="funnel-stage-text">Did they come back after day 1. The compounding signal — if render volume is higher in week 2 than week 1, the segment has a genuine recurring need and the motion is working. This is when you productise.</div>
+        <div class="funnel-metrics-row">
+          <div class="funnel-metric">Metric: <span>W2/W1 render ratio</span></div>
+          <div class="funnel-metric">Ship signal: <span>&gt;1.5x W2 vs W1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-stage">
+      <div class="funnel-line">
+        <div class="funnel-dot"></div>
+        <div class="funnel-connector"></div>
+      </div>
+      <div class="funnel-card">
+        <div class="funnel-stage-label">Stage 04 · Revenue</div>
+        <div class="funnel-stage-title">Segment CAC vs LTV</div>
+        <div class="funnel-stage-text">Is this segment profitable to acquire. Compare acquisition cost per segment (content + outreach + tooling) against first-60-day revenue. Segments with LTV/CAC above 3x at 60 days get full playbook investment.</div>
+        <div class="funnel-metrics-row">
+          <div class="funnel-metric">Metric: <span>LTV/CAC at 60 days</span></div>
+          <div class="funnel-metric">Productise signal: <span>&gt;3x at 60 days</span></div>
+          <div class="funnel-metric">Kill: <span>&lt;1.5x at 60 days</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-stage">
+      <div class="funnel-line">
+        <div class="funnel-dot"></div>
+      </div>
+      <div class="funnel-card">
+        <div class="funnel-stage-label">Stage 05 · Compounding</div>
+        <div class="funnel-stage-title">Does the motion generate itself</div>
+        <div class="funnel-stage-text">The Shotstack test: did any customers from this segment refer others or create content that acquired new users without additional spend. If yes — this is a playbook. If no after 90 days — the motion is a channel, not a flywheel.</div>
+        <div class="funnel-metrics-row">
+          <div class="funnel-metric">Metric: <span>Organic referral rate</span></div>
+          <div class="funnel-metric">Flywheel signal: <span>&gt;15% of new users from referral</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── HYPOTHESES TAB ── -->
+<div class="tab-content" id="tab-hypotheses">
+  <div class="section-label" style="margin-bottom:24px;">Working hypothesis log — what I'd test first and why</div>
+
+  <div class="hyp-grid">
+
+    <div class="hyp-card">
+      <div class="hyp-header">
+        <div class="hyp-num">HYP-001</div>
+        <div class="hyp-status status-ship">Ship it</div>
+      </div>
+      <div class="hyp-title">Performance agencies will convert if the artifact is a working template for their exact use case — not a generic demo</div>
+      <div class="hyp-body">
+        <div>
+          <div class="hyp-section-label">Hypothesis</div>
+          <div class="hyp-text">If we give a paid social agency a <strong>pre-built Shotstack template for a Meta ad campaign</strong> (with their brand colours, their CTA variants, their product slots) rather than a generic API demo — trial-to-render rate will exceed 50% vs the current baseline.</div>
+        </div>
+        <div>
+          <div class="hyp-section-label">Test design</div>
+          <div class="hyp-text">Build 5 vertical-specific templates (DTC fashion, pharma, food, automotive, SaaS). Distribute via LinkedIn outreach to agency media buyers. Measure first-render rate within 24 hours. <strong>Budget: $0 media spend, 20 hours build time.</strong></div>
+        </div>
+        <div>
+          <div class="hyp-section-label">Kill / ship criteria</div>
+          <div class="hyp-text">Kill if first-render rate &lt;30% across all 5 templates. Ship if any template exceeds 50% — then double investment in that vertical specifically. <strong>Decision point: 2 weeks.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hyp-card">
+      <div class="hyp-header">
+        <div class="hyp-num">HYP-002</div>
+        <div class="hyp-status status-test">Testing</div>
+      </div>
+      <div class="hyp-title">AI agent builders need a one-prompt Shotstack integration example more than they need API documentation</div>
+      <div class="hyp-body">
+        <div>
+          <div class="hyp-section-label">Hypothesis</div>
+          <div class="hyp-text">The friction for AI agent developers isn't Shotstack's capability — it's the <strong>mental model of where Shotstack fits in their agent architecture</strong>. A single working example (Claude → script → Shotstack → rendered video) will drive more signups than any documentation improvement.</div>
+        </div>
+        <div>
+          <div class="hyp-section-label">Test design</div>
+          <div class="hyp-text">Build a public GitHub repo: "AI agent video output — Claude + Shotstack in 50 lines." Post on HackerNews, AI Twitter, and in 3 AI builder communities. Measure repo stars, signups from the link, and first renders within 7 days.</div>
+        </div>
+        <div>
+          <div class="hyp-section-label">Kill / ship criteria</div>
+          <div class="hyp-text">Kill if &lt;50 repo stars and &lt;10 signups in 7 days. Ship if either threshold exceeded — then build a full agent integration library. <strong>Decision point: 1 week post-launch.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hyp-card">
+      <div class="hyp-header">
+        <div class="hyp-num">HYP-003</div>
+        <div class="hyp-status status-kill">Killed</div>
+      </div>
+      <div class="hyp-title">Broad "video automation" content will bring in qualified Shotstack leads from search</div>
+      <div class="hyp-body">
+        <div>
+          <div class="hyp-section-label">Hypothesis</div>
+          <div class="hyp-text">Publishing SEO content targeting "video automation" and "programmatic video" keywords would drive significant inbound pipeline from buyers actively searching for solutions.</div>
+        </div>
+        <div>
+          <div class="hyp-section-label">Why killed</div>
+          <div class="hyp-text"><strong>Search volume is real but buyer intent is diffuse.</strong> "Video automation" attracts people looking for scheduled Instagram posts, not API-driven programmatic rendering. The segment match rate from broad content would be low. Segment-specific content (e.g. "real estate listing video automation") has 10x better intent signal.</div>
+        </div>
+        <div>
+          <div class="hyp-section-label">What to do instead</div>
+          <div class="hyp-text">Replace broad content with segment-specific landing pages — one per underserved segment — with the exact use case, the exact template, and a demo that renders a relevant example video on the page. <strong>Narrower audience, dramatically higher conversion.</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── ABOUT TAB ── -->
+<div class="tab-content" id="tab-about">
+  <div class="about-card">
+    <h2 class="about-title">Why I built this</h2>
+    <p class="about-text">Shotstack asked for repos, demos, or side projects. A CV tells you what I've done. This page shows how I think about a problem that's actually relevant to the role you're hiring for.</p>
+    <p class="about-text">The GTM thinking here is genuine — these are the segments, motions, and hypotheses I'd actually want to test in week 1. The funnel instrumentation framework is how I instrument every growth motion in my current work: define the kill signal before you launch, not after you've spent the budget.</p>
+    <p class="about-text">I come from 8 years of performance marketing at scale — $20M+ managed, teams of up to 25, across 6 verticals. The reason I'm interested in Shotstack specifically is that AI video automation is the infrastructure layer that makes everything I've been doing at the campaign level possible at 10x the scale. I want to be inside that platform, not using it from the outside.</p>
+
+    <div class="about-stats">
+      <div class="about-stat">
+        <div class="about-stat-val">$20M+</div>
+        <div class="about-stat-label">Annualised spend managed</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-val">8 yrs</div>
+        <div class="about-stat-label">Performance marketing</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-val">6</div>
+        <div class="about-stat-label">Verticals across agency career</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</main>
+
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    const names = ['segments','funnel','hypotheses','about'];
+    b.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+const GTM_DATA = {
+  perf: {
+    name: "Performance Marketing Agencies",
+    steps: [
+      { s: "Identify the wedge:", t: "Agency media buyers spend 3–5 hours per week briefing and waiting for ad creative. One video per ad set. Shotstack makes this a 3-minute task." },
+      { s: "The artifact:", t: "Build 5 vertical-specific Meta ad templates on Shotstack — DTC fashion, pharma, food, automotive, SaaS. Public, free to fork, renders a demo video on the page." },
+      { s: "The motion:", t: "LinkedIn outreach to agency creative directors and media leads — not developers. Subject: 'I built a Meta video template for [their vertical] that renders in 30 seconds.' Link to template." },
+      { s: "Activation:", t: "Template renders a sample video immediately with their logo if they input it. First value before signup. Conversion to trial at the end of the demo." },
+      { s: "Productise signal:", t: "If a template gets 3+ agencies rendering on it in week 1 — build a template library for that vertical and make it a repeatable channel." },
+    ],
+    metrics: [
+      { val: "~180K", label: "Target businesses" },
+      { val: "$8K", label: "Est. avg annual spend" },
+      { val: "3-5h", label: "Weekly creative time wasted" },
+      { val: "14 days", label: "Kill/ship decision" },
+    ],
+    artifact: "5 vertical-specific Meta ad templates — public, free to fork. One for each major DTC vertical. Renders a live example video on the page without requiring signup. Signup CTA after first render."
+  },
+  prop: {
+    name: "Real Estate Listing Platforms",
+    steps: [
+      { s: "Identify the wedge:", t: "Every listing is structurally identical — address, price, photos, agent name. This is exactly the Shotstack template + data model. Zero programmatic video exists in this space today." },
+      { s: "The artifact:", t: "Build a public demo: 'Enter any property address and generate a listing video in 30 seconds.' Pull mock data from a spreadsheet, render via Shotstack API, show the output. No signup required." },
+      { s: "The motion:", t: "Reach property portal product teams (Rightmove, Zillow, Domain) via LinkedIn. Reach independent agencies via real estate Facebook groups and PropTech newsletters. Lead with the demo, not the product." },
+      { s: "Activation:", t: "The demo is the activation. When a property platform head of product renders a listing video in 30 seconds, the conversation moves to 'how do we integrate this' not 'is this interesting.'" },
+      { s: "Productise signal:", t: "If 2+ platforms request integration documentation within 30 days of first contact — build a real estate vertical landing page and dedicated template library." },
+    ],
+    metrics: [
+      { val: "2.1M", label: "New listings per month (US+UK)" },
+      { val: "0", label: "Platforms with programmatic video today" },
+      { val: "$0", label: "Current video production per listing" },
+      { val: "30 days", label: "Kill/ship decision" },
+    ],
+    artifact: "Public demo: 'Generate a listing video in 30 seconds.' Input: address, price, 3 photos. Output: a rendered Shotstack video with brand template. No signup to try. Signup to keep."
+  },
+  ecomm: {
+    name: "E-commerce Brands (Shopify Plus)",
+    steps: [
+      { s: "Identify the wedge:", t: "Shopify Plus brands have product catalogues with structured data — SKU, price, images, description. This maps directly to a Shotstack template. The barrier is that they don't know Shotstack exists." },
+      { s: "The artifact:", t: "Build a Shopify app concept demo: 'Connect your store, select a template, generate product videos for your top 20 SKUs in 2 minutes.' Show the output — real product video per SKU." },
+      { s: "The motion:", t: "Partner with Shopify Plus agency partners who manage these brands. One partner introduction reaches their entire client portfolio. Build the demo as a shareable tool — agencies demo it to clients." },
+      { s: "Activation:", t: "Free tier: generate videos for up to 5 SKUs per month. The hook is the first 5 — they will always want more. Conversion to paid on SKU 6." },
+      { s: "Productise signal:", t: "If any brand generates videos for their full catalogue in week 1 — the product-led motion is working. Build the Shopify app properly and list on Shopify App Store." },
+    ],
+    metrics: [
+      { val: "400K", label: "Shopify Plus stores" },
+      { val: "$50K+", label: "Avg monthly ad spend (target)" },
+      { val: "100+", label: "SKUs per average catalogue" },
+      { val: "21 days", label: "Kill/ship decision" },
+    ],
+    artifact: "Shopify catalogue → video demo. Input: Shopify store URL (or CSV). Output: one rendered video per product. Public, shareable, no-code. Shows the volume use case instantly."
+  },
+  saas: {
+    name: "MarTech Platforms (White-label)",
+    steps: [
+      { s: "Identify the wedge:", t: "MarTech platforms (email tools, CRMs, marketing automation suites) are under pressure to add video personalisation features. Their users expect it. Building it is a 6-month engineering project. Shotstack's SDK is a 2-week integration." },
+      { s: "The artifact:", t: "Build a white-label video integration demo targeted at MarTech product teams: 'Add personalised video to your platform in 2 weeks — not 6 months.' Show the SDK, show the embedded editor, show the API call." },
+      { s: "The motion:", t: "Identify MarTech platforms with active product roadmaps (ProductHunt launches, G2 reviews mentioning video requests, changelog pages). Cold outreach to CPOs and product leads — not marketing teams." },
+      { s: "Activation:", t: "Free SDK trial with production sandbox. First milestone: a working embedded video editor inside their staging environment within 48 hours of signup. High activation = high retention." },
+      { s: "Productise signal:", t: "If a MarTech platform ships the integration and announces it publicly — that announcement is a Shotstack acquisition channel. Build a co-marketing motion around every partner launch." },
+    ],
+    metrics: [
+      { val: "12K", label: "MarTech platforms globally" },
+      { val: "2 weeks", label: "Integration time (vs 6 months to build)" },
+      { val: "B2B2C", label: "Distribution model — reach users through platform" },
+      { val: "30 days", label: "Kill/ship decision" },
+    ],
+    artifact: "White-label integration demo: live embedded video editor inside a mock 'email platform' UI. Shows the exact SDK integration — how it looks, how it works, how long it takes. Targeted at product decision-makers, not developers."
+  },
+  ai: {
+    name: "AI Agent Builders",
+    steps: [
+      { s: "Identify the wedge:", t: "AI agent developers can generate scripts, images, and voiceovers — but have no programmatic video rendering layer. The agent stops at 'assets generated.' Shotstack is the missing output step." },
+      { s: "The artifact:", t: "Public GitHub repo: 'AI agent video output — Claude + Shotstack in 50 lines.' A minimal, working example of an agent that generates a script, builds a Shotstack JSON payload, renders the video, and returns the URL. Fork-ready." },
+      { s: "The motion:", t: "Post on HackerNews (Show HN), AI Twitter/X, and in agent-specific Discord servers (LangChain, AutoGPT communities). The repo is the marketing. Stars = pipeline signal." },
+      { s: "Activation:", t: "The repo includes a 'render your first video' endpoint that uses a shared Shotstack API key for the first 3 renders. No signup friction for developers. Sign up to get your own API key after 3 renders." },
+      { s: "Productise signal:", t: "If the repo gets 200+ stars in 7 days — this segment has pull. Build a full agent integration library, publish an npm package, and create an 'AI Agent Video' landing page on Shotstack.io." },
+    ],
+    metrics: [
+      { val: "8K+", label: "Active AI agent builder communities" },
+      { val: "300%", label: "Segment growth YoY" },
+      { val: "50 lines", label: "Integration complexity (low barrier)" },
+      { val: "7 days", label: "Kill/ship decision" },
+    ],
+    artifact: "GitHub repo: Claude + Shotstack integration in 50 lines. Fully working, fork-ready, zero configuration for the first 3 renders. README explains exactly where Shotstack fits in an agent architecture. Designed to go viral in developer communities."
+  },
+  local: {
+    name: "Franchise & Multi-location Brands",
+    steps: [
+      { s: "Identify the wedge:", t: "A franchise with 300 locations needs 300 different videos — same template, different location name, address, local offer. This is manual today — done by a mix of local marketers, freelancers, or not done at all." },
+      { s: "The artifact:", t: "Build a 'franchise video generator' demo: upload a CSV with location data (name, address, phone, offer), select a template, and generate a batch of 10 sample location videos in 60 seconds. Show the output." },
+      { s: "The motion:", t: "Reach franchise marketing directors via LinkedIn and the International Franchise Association network. Lead with the problem — 'how do you create localised video for 300 locations?' — before showing the solution." },
+      { s: "Activation:", t: "Free batch of 10 location videos on signup. The moment a franchise marketing director sees 10 real localised videos generated in 60 seconds — the sale is essentially made." },
+      { s: "Productise signal:", t: "If any franchise generates videos for their full location network — build a franchise vertical landing page, case study, and dedicated template library. This becomes a repeatable enterprise motion." },
+    ],
+    metrics: [
+      { val: "600K", label: "SMB franchise locations globally" },
+      { val: "300+", label: "Average locations per major franchise" },
+      { val: "$0", label: "Current localised video production" },
+      { val: "14 days", label: "Kill/ship decision" },
+    ],
+    artifact: "Franchise batch video demo: CSV upload → 10 localised videos in 60 seconds. Input: location name, address, phone, offer. Output: one rendered video per location row. Free for first 10. Shows the scale use case in under a minute."
+  }
+};
+
+function selectSegment(el, key) {
+  document.querySelectorAll('.segment-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+
+  const d = GTM_DATA[key];
+  document.getElementById('gtm-name').textContent = d.name;
+  document.getElementById('seg-placeholder').style.display = 'none';
+
+  const stepsHtml = d.steps.map(s => `
+    <div class="gtm-step">
+      <div class="step-num">${d.steps.indexOf(s)+1}</div>
+      <div class="step-text"><strong>${s.s}</strong> ${s.t}</div>
+    </div>
+  `).join('');
+
+  const metricsHtml = d.metrics.map(m => `
+    <div class="metric-cell">
+      <div class="metric-val">${m.val}</div>
+      <div class="metric-label">${m.label}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('gtm-body').innerHTML = `
+    <div>
+      <div class="gtm-col-title">GTM Motion</div>
+      <div class="gtm-steps">${stepsHtml}</div>
+    </div>
+    <div>
+      <div class="gtm-col-title">Sizing & Signals</div>
+      <div class="metrics-grid">${metricsHtml}</div>
+      <div style="margin-top:16px;">
+        <div class="gtm-col-title">The artifact</div>
+        <div class="artifact-box">
+          <div class="artifact-tag">What I'd ship first</div>
+          <div class="artifact-text">${d.artifact}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const panel = document.getElementById('gtm-panel');
+  panel.style.display = 'block';
+  panel.style.animation = 'fadeIn .25s ease';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
